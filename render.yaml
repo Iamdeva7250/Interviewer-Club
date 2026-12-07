@@ -1,0 +1,109 @@
+# Render Blueprint for Interviewer Club (Monorepo: backend + frontend + Redis/Key Value)
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. Managed Key Value (Redis-compatible) Store for API Response Caching
+  # ---------------------------------------------------------------------------
+  - type: keyvalue
+    name: interviewai-redis
+    plan: free # Upgrade to 'starter' for persistence & production workloads
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: [] # Empty list restricts access to internal Render services only
+
+  # ---------------------------------------------------------------------------
+  # 2. Backend API + WebSocket Server (Node.js / Express)
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: interviewai-backend
+    runtime: node
+    plan: free # Note: Free tier spins down after 15m inactivity; upgrade for persistent WebSockets
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Database & Auth (Required on startup)
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+      # Frontend origin for CORS (e.g., https://interviewai-frontend.onrender.com or https://www.interviewai.tech)
+      - key: FRONTEND_URL
+        sync: false
+
+      # Redis connection wired automatically from the Key Value service above
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: interviewai-redis
+          property: connectionString
+
+      # AI Providers (Configure at least one; add more rotation keys in Render Dashboard if needed)
+      - key: GOOGLE_AI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENROUTER_KEY_1
+        sync: false
+
+      # Email Service (Brevo REST API - primary in utils/emailService.js)
+      - key: BREVO_API_KEY
+        sync: false
+
+      # Media & Document Storage
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: APPWRITE_ENDPOINT
+        value: https://cloud.appwrite.io/v1
+      - key: APPWRITE_PROJECT_ID
+        sync: false
+      - key: APPWRITE_API_KEY
+        sync: false
+      - key: APPWRITE_BUCKET_ID
+        sync: false
+
+      # Live Voice Mock Interview (AWS Polly TTS & AWS Transcribe STT)
+      - key: AWS_REGION
+        value: us-east-1
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_POLLY_VOICE_ID
+        value: Matthew
+
+      # DSA Code Execution (Judge0 via RapidAPI)
+      - key: RAPIDAPI_KEY
+        sync: false
+
+  # ---------------------------------------------------------------------------
+  # 3. Frontend Web App (React + Vite Static Site)
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: interviewai-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_APP_NAME
+        value: Interviewer Club
+      # Set to your backend URL + /api (e.g., https://interviewai-backend.onrender.com/api or https://api.interviewai.tech/api)
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      # SPA fallback so React Router paths resolve cleanly on refresh
+      - type: rewrite
+        source: /*
+        destination: /index.html

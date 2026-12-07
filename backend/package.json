@@ -1,0 +1,70 @@
+{
+  "name": "interviewer-club-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Interviewer Club - MERN stack interview preparation platform",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo Build complete",
+    "dev": "nodemon server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test-email": "node test-email.js"
+  },
+  "keywords": [
+    "interview",
+    "ai",
+    "mern",
+    "express",
+    "mongodb",
+    "azure"
+  ],
+  "author": "Nirdesh Bhesaniya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nirdeshbhesaniya/InterviewAI2.0.git"
+  },
+  "dependencies": {
+    "@aws-sdk/client-polly": "^3.1073.0",
+    "@aws-sdk/client-transcribe-streaming": "^3.1073.0",
+    "@deepgram/sdk": "^4.11.3",
+    "@elevenlabs/elevenlabs-js": "^2.33.0",
+    "@google/generative-ai": "^0.24.1",
+    "@langchain/community": "^0.3.59",
+    "@langchain/core": "^0.3.80",
+    "@langchain/langgraph": "^0.2.74",
+    "@langchain/openai": "^0.3.17",
+    "axios": "^1.10.0",
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.8.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-validator": "^7.2.1",
+    "google-tts-api": "^2.0.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "langchain": "^0.3.37",
+    "mongoose": "^8.15.1",
+    "multer": "^2.0.2",
+    "node-appwrite": "^26.2.0",
+    "openai": "^5.1.1",
+    "pdf-parse": "^2.4.5",
+    "redis": "^5.10.0",
+    "resend": "^4.6.0",
+    "streamifier": "^0.1.1",
+    "uuid": "^11.1.0",
+    "validator": "^13.15.35",
+    "ws": "^8.19.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

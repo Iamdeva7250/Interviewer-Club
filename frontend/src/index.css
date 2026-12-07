@@ -1,0 +1,870 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import 'highlight.js/styles/github.css';
+@custom-variant dark (&:is(.dark *));
+
+
+/* Custom CSS begins here */  
+@layer base {
+  :root {
+    --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --breakpoint-3xl: 1920px;
+    --color-primary: #cc785c;
+  }
+
+  .poppins-regular {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+  html {
+    font-family: var(--font-display);
+    background-color: rgb(var(--bg-body));
+  }
+
+  body {
+    background-color: rgb(var(--bg-body));
+    color: rgb(var(--text-secondary));
+    overflow-x: hidden;
+  }
+
+  /* Prevent horizontal scrolling on all pages */
+  #root {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  /* Ensure chatbot and floating elements stay within viewport */
+  .fixed {
+    max-width: 100vw;
+  }
+
+  /* Header and Profile Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .animate-pulse-ring {
+    animation: pulseRing 2s infinite;
+  }
+
+  .animate-notification-blink {
+    animation: notificationBlink 0.8s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseRing {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes notificationBlink {
+    0%, 100% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(1.3);
+    }
+    50% {
+      transform: scale(1);
+    }
+    75% {
+      transform: scale(1.3);
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-body-alt));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-hover)));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, rgb(var(--accent-hover)), rgb(var(--accent)));
+  }
+  
+  /* Toast Notifications - Enhanced Styling */
+  [data-sonner-toast] {
+    backdrop-filter: blur(12px);
+  }
+
+  .toast-enter {
+    animation: toastSlideIn 0.3s cubic-bezier(0.21, 1.02, 0.73, 1);
+  }
+
+  .toast-exit {
+    animation: toastSlideOut 0.2s cubic-bezier(0.06, 0.71, 0.55, 1);
+  }
+
+  @keyframes toastSlideIn {
+    from {
+      transform: translateX(100%) scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes toastSlideOut {
+    from {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  /* Mobile toast positioning and responsive styles */
+  @media (max-width: 640px) {
+    [data-sonner-toaster] {
+      top: 12px !important;
+      right: 12px !important;
+      left: 12px !important;
+      width: calc(100% - 24px) !important;
+    }
+
+    [data-sonner-toast] {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 10px 12px !important;
+      font-size: 13px !important;
+      border-radius: 10px !important;
+    }
+
+    /* Adjust icon size for mobile */
+    [data-sonner-toast] [data-icon] {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    /* Adjust close button for mobile */
+    [data-sonner-toast] [data-close-button] {
+      width: 18px !important;
+      height: 18px !important;
+    }
+  }
+
+  /* Extra small devices (portrait phones) */
+  @media (max-width: 375px) {
+    [data-sonner-toaster] {
+      top: 10px !important;
+      right: 10px !important;
+      left: 10px !important;
+      width: calc(100% - 20px) !important;
+    }
+
+    [data-sonner-toast] {
+      padding: 8px 10px !important;
+      font-size: 12px !important;
+      border-radius: 8px !important;
+    }
+  }
+  
+  /* Dark mode specific styles for better late-night readability */
+  .dark {
+    /* Improve code block readability in dark mode */
+    .hljs {
+      background: #0d1117 !important;
+      color: #e6edf3 !important;
+    }
+    
+    /* Code syntax highlighting - softer colors for dark mode */
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-literal,
+    .hljs-section,
+    .hljs-link {
+      color: #ff7b72 !important;
+    }
+    
+    .hljs-function .hljs-keyword {
+      color: #d2a8ff !important;
+    }
+    
+    .hljs-string,
+    .hljs-title,
+    .hljs-name,
+    .hljs-type,
+    .hljs-attribute,
+    .hljs-symbol,
+    .hljs-bullet,
+    .hljs-addition,
+    .hljs-variable,
+    .hljs-template-tag,
+    .hljs-template-variable {
+      color: #a5d6ff !important;
+    }
+    
+    .hljs-comment,
+    .hljs-quote,
+    .hljs-deletion,
+    .hljs-meta {
+      color: #8b949e !important;
+    }
+    
+    .hljs-number,
+    .hljs-regexp,
+    .hljs-selector-id,
+    .hljs-selector-class,
+    .hljs-selector-attr,
+    .hljs-selector-pseudo,
+    .hljs-title.class_,
+    .hljs-class .hljs-title {
+      color: #79c0ff !important;
+    }
+    
+    .hljs-built_in,
+    .hljs-params {
+      color: #ffa657 !important;
+    }
+    
+    /* Better text selection in dark mode */
+    ::selection {
+      background-color: rgba(204, 120, 92, 0.3);
+      color: rgb(var(--text-primary));
+    }
+    
+    /* Improve focus visibility in dark mode */
+    *:focus-visible {
+      outline: 2px solid rgb(var(--accent));
+      outline-offset: 2px;
+    }
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--text-muted), 0.4);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer utilities {
+  /* Map custom token utilities to CSS variables for reliability */
+  .text-text-primary {
+    color: var(--foreground);
+  }
+  .text-text-secondary {
+    color: var(--muted-foreground);
+  }
+  .text-text-muted {
+    color: var(--muted-foreground);
+  }
+
+  .bg-bg-body {
+    background-color: rgb(var(--bg-body));
+  }
+  .bg-bg-elevated {
+    background-color: rgb(var(--bg-elevated));
+  }
+  .bg-bg-card {
+    background-color: var(--card);
+  }
+
+  .border-border-subtle {
+    border-color: var(--border);
+  }
+
+  .shadow-button-primary {
+    box-shadow: 0 8px 24px rgba(var(--accent), 0.25);
+  }
+  .hover\:shadow-button-hover:hover {
+    box-shadow: 0 10px 28px rgba(var(--accent), 0.35);
+  }
+
+  @keyframes text-shine {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-text-shine {
+    animation: text-shine 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes blob1 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -60px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+
+  @keyframes blob2 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(-40px, 60px) scale(1.05); }
+    66% { transform: translate(20px, -40px) scale(0.95); }
+  }
+
+  @keyframes blob3 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(20px, 140px) scale(1.15); }
+    66% { transform: translate(-30px, -30px) scale(0.85); }
+  }
+
+  .animate-blob1 {
+    animation: blob1 8s ease-in-out infinite;
+  }
+
+  .animate-blob2 {
+    animation: blob2 10s ease-in-out infinite;
+  }
+
+  .animate-blob3 {
+    animation: blob3 12s ease-in-out infinite;
+  }
+
+  .input-box {
+    @apply w-full flex justify-between gap-3 text-sm bg-[rgb(var(--bg-card))] rounded px-4 py-3 mb-4 mt-3 border border-[rgb(var(--border))] outline-none;
+    color: rgb(var(--text-secondary));
+  }
+  
+  .input-box:focus-within {
+    border-color: rgb(var(--accent));
+  }
+
+  .btn-primary {
+    @apply w-full flex items-center justify-center gap-3 text-sm font-medium text-white bg-[rgb(var(--accent))] p-[10px] rounded-xl my-1 hover:bg-[rgb(var(--accent-hover))] cursor-pointer transition-all;
+    box-shadow: 0 8px 20px rgba(var(--accent), 0.25);
+  }
+
+  .btn-small {
+    @apply flex items-center justify-center gap-3 bg-[rgb(var(--accent))] text-sm font-semibold text-white px-7 py-2 rounded-full hover:bg-[rgb(var(--accent-hover))] transition-all cursor-pointer;
+    box-shadow: 0 8px 20px rgba(var(--accent), 0.25);
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Radius */
+  --radius: 0.75rem;
+  
+  /* Backgrounds — Warm cream canvas (Claude editorial palette) */
+  --bg-body: 250 249 245;              /* #faf9f5 — warm cream canvas */
+  --bg-body-alt: 245 240 232;          /* #f5f0e8 — surface-soft */
+  --bg-elevated: 250 249 245;          /* #faf9f5 — cards blend with canvas */
+  --bg-elevated-alt: 239 233 222;      /* #efe9de — hover / surface-card */
+  --bg-card: 239 233 222;              /* #efe9de — feature cards */
+  --bg-card-alt: 232 224 210;          /* #e8e0d2 — cream-strong */
+  
+  /* Text — Warm ink hierarchy */
+  --text-primary: 20 20 19;            /* #141413 — ink */
+  --text-secondary: 61 61 58;          /* #3d3d3a — body */
+  --text-muted: 108 106 100;           /* #6c6a64 — muted */
+  --text-disabled: 142 139 130;        /* #8e8b82 — muted-soft */
+  
+  /* Borders — Warm hairlines */
+  --border: 230 223 216;               /* #e6dfd8 — hairline */
+  --border-subtle: 235 230 223;        /* #ebe6df — hairline-soft */
+  --border-strong: 232 224 210;        /* #e8e0d2 — cream-strong */
+  
+  /* Accent — Coral (Anthropic signature) */
+  --accent: 204 120 92;                /* #cc785c — coral primary */
+  --accent-hover: 169 88 62;           /* #a9583e — coral active/pressed */
+  --accent-foreground: 255 255 255;    /* white on coral */
+  --secondary-accent: 93 184 166;      /* #5db8a6 — teal secondary */
+  --accent-warm: 232 165 90;           /* #e8a55a — amber warm CTA */
+  
+  /* Gradients */
+  --gradient-start: 250 249 245;       /* cream */
+  --gradient-end: 245 240 232;         /* surface-soft */
+  
+  /* Warning colors */
+  --warning: 212 160 23;               /* #d4a017 */
+  --warning-bg: 252 248 232;           /* warm warning bg */
+  --warning-border: 232 165 90;        /* #e8a55a amber */
+  
+  /* Success colors */
+  --success: 93 184 114;               /* #5db872 */
+  --success-hover: 75 160 95;          /* darker success */
+  
+  /* Danger colors */
+  --danger: 198 69 69;                 /* #c64545 */
+  
+  /* Legacy mappings for shadcn components */
+  --background: 250 249 245;
+  --foreground: 20 20 19;
+  --card: 239 233 222;
+  --card-foreground: 20 20 19;
+  --popover: 250 249 245;
+  --popover-foreground: 20 20 19;
+  --primary: 204 120 92;
+  --primary-foreground: 255 255 255;
+  --secondary: 245 240 232;
+  --secondary-foreground: 20 20 19;
+  --muted: 245 240 232;
+  --muted-foreground: 108 106 100;
+  --destructive: 198 69 69;
+  --border: 230 223 216;
+  --input: 230 223 216;
+  --ring: 204 120 92;
+}
+
+/* Dark mode - Optimized for late-night reading with reduced eye strain */
+.dark {
+  /* Backgrounds — Warm dark navy (Claude product chrome surfaces) */
+  --bg-body: 24 23 21;                 /* #181715 — surface-dark */
+  --bg-body-alt: 31 30 27;             /* #1f1e1b — surface-dark-soft */
+  --bg-elevated: 37 35 32;             /* #252320 — surface-dark-elevated */
+  --bg-elevated-alt: 45 43 39;         /* slightly lighter hover */
+  --bg-card: 31 30 27;                 /* #1f1e1b */
+  --bg-card-alt: 37 35 32;             /* #252320 */
+  
+  /* Text — Cream-tinted whites for warmth */
+  --text-primary: 250 249 245;         /* #faf9f5 — on-dark (echoes canvas) */
+  --text-secondary: 200 197 190;       /* warm gray body */
+  --text-muted: 160 157 150;           /* #a09d96 — on-dark-soft */
+  --text-disabled: 108 106 100;        /* #6c6a64 — dim warm */
+  
+  /* Borders — Warm dark hairlines */
+  --border: 55 52 48;                  /* warm dark border */
+  --border-subtle: 45 43 39;           /* subtle warm */
+  --border-strong: 70 67 62;           /* strong warm */
+  
+  /* Accent — Coral stays consistent across modes */
+  --accent: 204 120 92;                /* #cc785c — same coral */
+  --accent-hover: 222 148 120;         /* lighter coral for dark hover */
+  --accent-foreground: 255 255 255;    /* white on coral */
+  --secondary-accent: 93 184 166;      /* #5db8a6 — teal secondary */
+  --accent-warm: 232 165 90;           /* #e8a55a — amber warm CTA */
+  
+  /* Gradients for dark mode */
+  --gradient-start: 37 35 32;
+  --gradient-end: 24 23 21;
+  
+  /* Warning colors — warm amber */
+  --warning: 232 165 90;               /* #e8a55a — accent-amber */
+  --warning-bg: 40 35 25;              /* dark amber background */
+  --warning-border: 140 110 50;        /* amber border */
+  
+  /* Success colors */
+  --success: 93 184 114;               /* #5db872 — same success */
+  --success-hover: 75 160 95;          /* darker on hover */
+  
+  /* Danger colors */
+  --danger: 198 69 69;                 /* #c64545 — same error */
+  
+  /* Legacy mappings for shadcn components in dark mode */
+  --background: 24 23 21;
+  --foreground: 250 249 245;
+  --card: 31 30 27;
+  --card-foreground: 250 249 245;
+  --popover: 37 35 32;
+  --popover-foreground: 250 249 245;
+  --primary: 204 120 92;
+  --primary-foreground: 255 255 255;
+  --secondary: 37 35 32;
+  --secondary-foreground: 250 249 245;
+  --muted: 37 35 32;
+  --muted-foreground: 160 157 150;
+  --destructive: 198 69 69;
+  --border: 55 52 48;
+  --input: 55 52 48;
+  --ring: 204 120 92;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.markdown-body ul {
+  list-style: disc;
+  margin-left: 1rem;
+}
+.markdown-body ol {
+  list-style: decimal;
+  margin-left: 1rem;
+}
+.markdown-body pre {
+  background: rgb(var(--bg-body-alt));
+  color: rgb(var(--text-primary));
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  border: 1px solid rgb(var(--border));
+}
+.markdown-body code {
+  background: rgb(var(--bg-body-alt));
+  color: rgb(var(--text-primary));
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+}
+
+/* Enhanced animations for landing page */
+@keyframes gradient-x {
+  0%, 100% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes loading-bar {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes fade-in-slow {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-loading-bar {
+  animation: loading-bar 2s ease-out forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fade-in-slow 1s ease-out forwards;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.glass-effect {
+  background: rgba(var(--bg-elevated), 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--border), 0.3);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-hover)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced code block styling for MCQ Test */
+.markdown-content pre {
+  margin: 1rem 0 !important;
+}
+
+.markdown-content code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.markdown-content pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* Better scrollbar for code blocks */
+.markdown-content pre::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.markdown-content pre::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--text-muted), 0.5);
+  border-radius: 4px;
+}
+
+.markdown-content pre::-webkit-scrollbar-track {
+  background: rgba(var(--border), 0.3);
+  border-radius: 4px;
+}
+
+/* MCQ specific styling */
+.mcq-option-code {
+  background: rgba(var(--accent), 0.05) !important;
+  border: 1px solid rgba(var(--accent), 0.2) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem !important;
+}
+
+/* Custom scrollbar for MCQ desktop layout */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--accent)) rgb(var(--bg-body-alt));
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgb(var(--bg-body-alt));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-hover)));
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgb(var(--accent-hover)), rgb(var(--accent)));
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-specific dark mode improvements for better readability */
+@media (max-width: 640px) {
+  .dark {
+    /* Increase font size slightly on mobile for better readability */
+    body {
+      font-size: 16px;
+    }
+    
+    /* Ensure touch targets are large enough in dark mode */
+    button,
+    a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    /* Improve spacing on mobile */
+    .prose {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    
+    /* Better code blocks on mobile dark mode */
+    pre code {
+      font-size: 0.8rem !important;
+      line-height: 1.5 !important;
+    }
+  }
+}
+
+/* Tablet-specific dark mode improvements */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .dark {
+    /* Optimize for tablet screens */
+    .prose {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+  }
+}
+
+/* Reduce motion for users who prefer it - especially important for late-night viewing */
+@media (prefers-reduced-motion: reduce) {
+  .dark {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ChatGPT-like Amazing Loader Animations */
+@keyframes ai-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ai-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes ai-pulse-inner {
+  0%, 100% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 20px rgb(var(--accent)); }
+}
+
+.loader-ai-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-ai-outer {
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-bottom-color: currentColor;
+  animation: ai-spin 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  box-shadow: 0 0 10px rgba(var(--accent), 0.2);
+}
+
+.loader-ai-middle {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-left-color: currentColor;
+  border-right-color: currentColor;
+  opacity: 0.7;
+  animation: ai-spin-reverse 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.loader-ai-inner {
+  background: currentColor;
+  border-radius: 50%;
+  animation: ai-pulse-inner 1.5s ease-in-out infinite;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* Chat-GPT style 3 dots typing indicator */
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}

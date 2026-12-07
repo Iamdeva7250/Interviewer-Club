@@ -1,0 +1,244 @@
+INTERVIEWAI PROJECT - LOCAL SETUP, ADMIN ACCESS, TESTING, AND TROUBLESHOOTING
+==========================================================================
+
+This file is a safe verification guide. It intentionally does not contain
+passwords, API keys, database credentials, JWT secrets, or other secrets.
+
+1. PROJECT STRUCTURE
+--------------------
+Project root:
+  e:\Training\InterviewAI
+
+Frontend:
+  e:\Training\InterviewAI\frontend
+  React 19 + Vite + Tailwind
+  Default local URL: http://localhost:5173
+
+Backend:
+  e:\Training\InterviewAI\backend
+  Node.js + Express + MongoDB/Mongoose
+  Default local URL: http://localhost:8080
+  Health URL: http://localhost:8080/api/health
+
+Database:
+  MongoDB is required. Use either a local MongoDB instance or a MongoDB
+  Atlas connection string in backend\.env.
+
+2. IMPORTANT SECURITY ACTIONS BEFORE USING THIS COPY
+-----------------------------------------------------
+The copied project currently has a backend .env file. Treat every credential
+inside it as exposed because it was copied/shared with the project.
+
+Before production use:
+  - Rotate the MongoDB password/connection credentials.
+  - Rotate JWT_SECRET.
+  - Rotate SendGrid and/or Brevo API keys.
+  - Rotate Cloudinary credentials.
+  - Replace all AI provider keys.
+  - Never commit .env files to GitHub.
+  - Check GitHub commit history and remove exposed secrets if they were
+    previously committed; rotation is still required after removal.
+
+Use the safe templates:
+  frontend\.env.example
+  backend\.env.example
+
+Create local files by copying the examples:
+  frontend\.env
+  backend\.env
+
+3. REQUIRED SOFTWARE
+--------------------
+Install:
+  - Node.js 18 or newer
+  - npm 9 or newer
+  - MongoDB local service OR a MongoDB Atlas database
+  - Git (optional, for version control)
+
+Do not run npm commands from the project root unless a root package.json is
+added. Run frontend and backend commands in their own folders.
+
+4. CONFIGURE ENVIRONMENT
+------------------------
+Backend\.env must contain at least:
+  PORT=8080
+  MONGODB_URI=<your MongoDB connection string>
+  JWT_SECRET=<long random secret>
+  FRONTEND_URL=http://localhost:5173
+  NODE_ENV=development
+
+Frontend\.env should contain:
+  VITE_API_URL=http://localhost:8080/api
+  VITE_APP_NAME=InterviewAI
+
+Optional AI, email, and Cloudinary features require their corresponding keys.
+If those keys are missing, the related feature may not work even when login
+and basic pages work.
+
+5. INSTALL AND START
+--------------------
+Open Terminal 1:
+  cd /d e:\Training\InterviewAI\backend
+  npm install
+  npm run dev
+
+Open Terminal 2:
+  cd /d e:\Training\InterviewAI\frontend
+  npm install
+  npm run dev
+
+Open:
+  http://localhost:5173
+
+Verify backend first:
+  Open http://localhost:8080/api/health
+  Expected JSON includes: "success": true
+
+If frontend uses a different Vite port, update:
+  backend\.env -> FRONTEND_URL
+  backend\server.js -> allowed origins if using a non-standard host
+
+6. BASIC USER CHECK
+-------------------
+  - Open the frontend URL.
+  - Create a user account.
+  - Complete email OTP verification if email service is configured.
+  - Log in.
+  - Confirm /dashboard opens.
+  - Refresh the page and confirm the session remains available.
+  - Log out and confirm protected pages redirect to the landing page.
+
+7. ADMIN PAGE CHECK
+-------------------
+Admin URL:
+  http://localhost:5173/admin
+
+The frontend allows only users with role:
+  - admin
+  - owner
+
+Normal users are redirected to /dashboard.
+
+To create or promote an admin, use the project's existing owner/admin user
+management flow or update the User document in MongoDB using a controlled
+database administration process. Do not edit localStorage only: the backend
+checks the role from the authenticated database user.
+
+After assigning the role:
+  - Log out and log back in, or clear the old token.
+  - Open http://localhost:5173/admin.
+  - Check Users, Content Approvals, Notes, Resources, Practice Tests,
+    Notifications, AI Services, Sessions, Feedback, Feature Locks, and
+    Roadmap Analytics.
+
+8. FEATURE CHECKLIST
+--------------------
+Public:
+  [ ] Landing page
+  [ ] Login
+  [ ] Signup
+  [ ] Forgot password
+  [ ] Support
+  [ ] Privacy policy
+  [ ] Terms and conditions
+
+Authenticated:
+  [ ] Dashboard
+  [ ] Interview preparation
+  [ ] MCQ tests and history
+  [ ] Practice tests
+  [ ] DSA test
+  [ ] Mock interview
+  [ ] Notes
+  [ ] Resources
+  [ ] Roadmaps
+  [ ] Profile and settings
+  [ ] Notifications
+  [ ] Code execution (requires backend/compiler support)
+  [ ] Chatbot (requires configured AI service)
+
+Admin:
+  [ ] User management
+  [ ] Content approvals
+  [ ] Pending notes/resources
+  [ ] Practice test management
+  [ ] Notifications/broadcasts
+  [ ] AI service dashboard
+  [ ] Session approvals
+  [ ] Feedback management
+  [ ] Feature locks
+  [ ] Roadmap analytics
+
+9. VALIDATION COMMANDS
+----------------------
+Frontend production build:
+  cd /d e:\Training\InterviewAI\frontend
+  npm run build
+
+Frontend lint:
+  cd /d e:\Training\InterviewAI\frontend
+  npm run lint
+
+Backend syntax check:
+  cd /d e:\Training\InterviewAI\backend
+  node --check server.js
+
+Backend test script:
+  npm test
+  Note: the current backend package.json has no implemented automated test
+  suite and intentionally returns an error. This is a project gap, not a
+  successful test result.
+
+10. KNOWN FIXES APPLIED IN THIS COPY
+-------------------------------------
+  - Frontend API requests now honor VITE_API_URL instead of always selecting
+    a hardcoded production/local URL.
+  - Login rate limiting is now attached directly to the /api/auth/login
+    route. The previous server-level registration was after the auth router
+    and could not protect the already-registered route.
+  - Added frontend\.env.example and backend\.env.example.
+
+11. COMMON PROBLEMS
+-------------------
+Blank page or module errors:
+  Delete node_modules only inside the affected app, then run npm install
+  again. Do not delete project folders or source files.
+
+Frontend says Network Error:
+  - Confirm backend is running on port 8080.
+  - Open /api/health directly.
+  - Confirm frontend\.env has VITE_API_URL=http://localhost:8080/api.
+  - Restart Vite after changing .env.
+
+CORS error:
+  - Confirm FRONTEND_URL exactly matches the browser origin.
+  - Do not include a trailing slash.
+  - Restart backend after changing .env.
+
+MongoDB connection error:
+  - Confirm MONGODB_URI is valid.
+  - For Atlas, allow the current IP and confirm the database user password.
+  - Check that the database provider is reachable from this machine.
+
+Admin redirects to dashboard:
+  - Confirm the database user role is admin or owner.
+  - Log in again after changing the role.
+  - Confirm the backend JWT belongs to that user.
+
+AI/email features fail:
+  - Configure the relevant provider key.
+  - Check backend terminal logs.
+  - Verify provider account limits and sender/domain settings.
+
+12. SAFE COMPLETION STANDARD
+----------------------------
+Consider the project ready for local checking only when:
+  - /api/health returns success.
+  - Frontend production build succeeds.
+  - Frontend lint has no blocking errors.
+  - Signup/login/logout work.
+  - A normal user cannot open /admin.
+  - An admin/owner can open /admin.
+  - The required external services are configured and tested.
+  - No secrets are committed to GitHub.
+
